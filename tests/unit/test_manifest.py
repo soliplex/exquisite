@@ -137,6 +137,16 @@ class TestLoad:
 
 
 class TestWrite:
+    def test_uses_lf_for_header_and_records(self, tmp_path):
+        path = tmp_path / "manifest.csv"
+        docs = [manifest.Document(uri="file:///rfc9110.pdf")]
+
+        manifest.write(path, docs)
+
+        contents = path.read_bytes()
+        assert b"\r" not in contents
+        assert contents.count(b"\n") == 2
+
     def test_round_trips_the_provenance_columns(self, tmp_path):
         docs = [
             manifest.Document(

@@ -88,7 +88,9 @@ QUOTING = csv.QUOTE_ALL
 def write(path: pathlib.Path, documents) -> None:
     """Write a manifest CSV, quoting every field."""
     with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=COLUMNS, quoting=QUOTING)
+        writer = csv.DictWriter(
+            handle, fieldnames=COLUMNS, quoting=QUOTING, lineterminator="\n"
+        )
         writer.writeheader()
 
         for doc in documents:
